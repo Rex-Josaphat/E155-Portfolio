@@ -91,7 +91,7 @@ The confirmed row, synchronized column, and the enable signal are received by th
 
 The modules to enforce the keypad logic and those that control the respective circuit elements were written in SystemVerilog to run on the FPGA. To ensure proper communication and signal control, they all followed the hierachy in the block diagram below:
 
-![Figure 2: Hierachical Block Diagram](images/lab3BlockDiagram.png){.lightbox}
+![Figure 2: Hierarchical Block Diagram](images/lab3BlockDiagram.png){.lightbox}
 
 After running the simulation ensuring modules work as expected, the full setup was installed on a breadboard to read the 4x4 matrix keypad  and control the dual 7-segment display using the following schematic:
 

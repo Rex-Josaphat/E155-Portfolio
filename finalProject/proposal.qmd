@@ -29,7 +29,7 @@ The project uses two FPGAs, one on each side of the communication system. Each F
 
 - Using SPRAM to store encrypted ciphertext, and then pulling from the SPRAM 8 bits at a time to transfer via hardware actuation.
 
-The FPGAs communicate with the MCUs through SPI and interface with the mechanical bus using a custom serial bit driver that handles all data transmission and input reception. The transfer rate of the bits will be set depending on how we synchonize the receiving end. Bit transfer is handled by the clock, and we can change the clock speed to achieve synchronization, and this will in turn affect how fast we can send bits across.
+The FPGAs communicate with the MCUs through SPI and interface with the mechanical bus using a custom serial bit driver that handles all data transmission and input reception. The transfer rate of the bits will be set depending on how we synchronize the receiving end. Bit transfer is handled by the clock, and we can change the clock speed to achieve synchronization, and this will in turn affect how fast we can send bits across.
 
 ### FPGA Resource Usage
 
@@ -89,7 +89,7 @@ We expect the toughest stage to be the mechanical bus. Synchronizing all actuato
 ## Project Timeline & Task Allocation
 
 - **By 10/26/2025:** Have the proposal and project approved and verified to begin working (Both).
-- **Week of 10/27/2025:** Submit purchase order. Develop and test MCU-FPGA encryption module (Josaphat) and MCU driver for ASCII encoding/decoding and web requests (Chistian).
+- **Week of 10/27/2025:** Submit purchase order. Develop and test MCU-FPGA encryption module (Josaphat) and MCU driver for ASCII encoding/decoding and web requests (Christian).
 - **Week of 11/03/2025:** Machine and cutdown metal rods. Start assembling and testing the electronics and mechanical system. Troubleshoot annd resolve any issues errors (Both).
 - **Week of 11/10/2025:** Develop and test MCU-FPGA decryption module (Josaphat) and MCU code for system monitoring and fault detection (Christian).
 - **Week of 11/17/2025:** Preliminary testing of the full system. Connecting all parts and running all systems to check performance and troubleshoot errors (Both).
@@ -98,7 +98,7 @@ We expect the toughest stage to be the mechanical bus. Synchronizing all actuato
 
 ## Appendix
 
-The appendix contains images and diagrams highlighing the full setup and other considerations to ensure the project goes as planned:
+The appendix contains images and diagrams highlighting the full setup and other considerations to ensure the project goes as planned:
 
 All the relevant elements defined in the description above and will be connected together following the communication protocols and setup in @fig-sysDiagram below:
 

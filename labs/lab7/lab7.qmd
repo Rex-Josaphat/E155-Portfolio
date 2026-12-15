@@ -31,7 +31,7 @@ AddRoundKey → SubBytes → ShiftRows → MixColumns, with the final round (10)
 
 ### MCU Setup
 
-The MCU was already configured through the provided starter code. It was configured to implement the SPI mode 1. It was also set up as the master with an artificial chip select signal to allow 8-bit CE-based SPI decoding on the logic analyzers. The MCU controlled the internal signals that started the SPI transactions as well as checked results from the transactions. The MCU would set the signal `load` to the FPGA that prepares it to recieve inputs. The MCU then sends the plaintext and then the cipherkey and then would set `load` LOW to signal that all data is sent. During that period, the FPGA performs encryption and once all 10 rounds complete, the FPA sets the signal `done` HIGH so that the MCU prepares to receive the ciphertext. Once received, the MCU compared it to the expected cipher through a difference operation. If all operations yield zero, the green LED through `PA9` would light up, otherwise the red LED at `P10` lights up indicating that encryption didn't work properly. This process was always triggered using the MCU reset that restarted the transactions.
+The MCU was already configured through the provided starter code. It was configured to implement the SPI mode 1. It was also set up as the master with an artificial chip select signal to allow 8-bit CE-based SPI decoding on the logic analyzers. The MCU controlled the internal signals that started the SPI transactions as well as checked results from the transactions. The MCU would set the signal `load` to the FPGA that prepares it to receive inputs. The MCU then sends the plaintext and then the cipherkey and then would set `load` LOW to signal that all data is sent. During that period, the FPGA performs encryption and once all 10 rounds complete, the FPA sets the signal `done` HIGH so that the MCU prepares to receive the ciphertext. Once received, the MCU compared it to the expected cipher through a difference operation. If all operations yield zero, the green LED through `PA9` would light up, otherwise the red LED at `P10` lights up indicating that encryption didn't work properly. This process was always triggered using the MCU reset that restarted the transactions.
 
 ### FPGA Setup
 
@@ -41,17 +41,17 @@ All the submodules described above were combined in a module named `aes_core()` 
 
 Using a synchronized `sbox` meant that it takes multiple cycles per round to process the data sequentially and safely propagate signals through the combinational logic. Therefore I used `cycleCount`to basically set when to take inputs, when to latch outputs and when to move to the next rounds. The cycle count was also to help account for the single cycle delay caused by `subBytes()`. Without it, the datapath would race and try to perform key operations before byte substitution stabilizes.
 
-To run the setup, we implemented the `aes()` module that prompts both `aes_core()` and the `aes_spi()` module that executes SPI communication betweent both the MCU and the FPGA. Since data is received by the FPGA based on `SCK` from the FPGA, I added a synchronizer that ensures the `load` signal referenced by the FPGA for encryption, is latched on the rising edge of the internal clock (`HSOSC`/`clk`) instead of the SPI clock domain. This eliminated a synchronization error where encryption would be randomly true/false depending on the data latched. The connection and signals between these modules is shown in @fig-blockDiagram.
+To run the setup, we implemented the `aes()` module that prompts both `aes_core()` and the `aes_spi()` module that executes SPI communication between both the MCU and the FPGA. Since data is received by the FPGA based on `SCK` from the FPGA, I added a synchronizer that ensures the `load` signal referenced by the FPGA for encryption, is latched on the rising edge of the internal clock (`HSOSC`/`clk`) instead of the SPI clock domain. This eliminated a synchronization error where encryption would be randomly true/false depending on the data latched. The connection and signals between these modules is shown in @fig-blockDiagram.
 
 ## Design Implementation
 
 The modules to enforce the AES encryption and those that control the respective encryption transformation algorithms were written in SystemVerilog to run on the FPGA. To ensure proper communication and signal control between the MCU and FPGA, all signals followed the hierachy in the block diagram below:
 
-![Hierachical Block Diagram](images/lab7BlockDiagram.png){#fig-blockDiagram .lightbox}
+![Hierarchical Block Diagram](images/lab7BlockDiagram.png){#fig-blockDiagram .lightbox}
 
 `aes_core()` involves multiple blocks and enabler logic that manages the flow of signals and data through the different transformations within the datapath as shown in @fig-coreBlockDiagram below:
 
-![aes_core() Hierachical Block Diagram](images/coreBlockDiagram.png){#fig-coreBlockDiagram .lightbox}
+![aes_core() Hierarchical Block Diagram](images/coreBlockDiagram.png){#fig-coreBlockDiagram .lightbox}
 
 After running the simulation ensuring modules work as expected, the full setup was installed on the development board. The board has DIP switches that connect specific MCU pins to specific FPGA pins which reduces the need for crossing wires. Other necessary signals like the LEDs were setup on a side breadboard. The complete setup is shown in the following schematic:
 
