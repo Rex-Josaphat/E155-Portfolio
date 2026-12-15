@@ -137,7 +137,7 @@ The goal of this prototype is using AI as a documentation search assistant to na
 
 ![Explanations and Calculations Necessary to Find Parameters of the PWM.](images/AIPrototype/TIMSetup.png){#fig-TIMSetup}
 
-3. After correctly identifying the timers, the LLM went on to initalize all the necessary registers in proper steps. @fig-registerSetup below shows this implementation:
+3. After correctly identifying the timers, the LLM went on to initialize all the necessary registers in proper steps. @fig-registerSetup below shows this implementation:
 
 ![Register Instantiation for GP Timers TIM2/TIM3.](images/AIPrototype/registerSetup.png){#fig-registerSetup}
 

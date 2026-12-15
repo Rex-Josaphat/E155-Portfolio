@@ -31,7 +31,7 @@ After evey switching a specific display anode high using a 2-bit signal, `onSeg[
 
 The sum of the displayed numbers was calculated by simply performing binary addition of the two 4-bit switch inputs producing a 5-bit output. Each bit of the sum was relayed to a specific LED, giving us 5 different LEDs to show the binary representation of the sum. The modules to control these elements were written in SystemVerilog to run on the FPGA and to ensure proper communication and signal control, they all followed the hierachy in the block diagram below:
 
-![Figure 1: Hierachical Block Diagram](images/lab2BlockDiagram.png)
+![Figure 1: Hierarchical Block Diagram](images/lab2BlockDiagram.png)
 
 After running the simulation ensuring modules work as expected, the full setup was installed on a breadboard to control the dual 7-segment display and sum LEDs using the following schematic:
 
